@@ -1,5 +1,1 @@
-- Update to Minecraft 26.3.
-- Added support for the following capes:
-  - `aurora`
-  - `hero`
-  - `twisted`
+- Update to Minecraft 26.4.
