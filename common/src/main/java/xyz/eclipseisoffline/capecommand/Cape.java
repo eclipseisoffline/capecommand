@@ -62,25 +62,29 @@ public enum Cape {
     BLUEPRINT("https://textures.minecraft.net/texture/fdcf48f01ec480d1d7cbec27f7ddce48c9da2be6724641109444dae58d4cd013"),
     AURORA("https://textures.minecraft.net/texture/7c418dfbd37412a55e9f1425c9807a591ad10cf71b1edb576a587be9114c277f"),
     HERO("https://textures.minecraft.net/texture/bb384a1079b9a6f2811520c7991b6e8150d02e5a96457e44509e30822f72f38e"),
-    TWISTED("https://textures.minecraft.net/texture/24aafc451aa2cc34ddc7265211678585c0ef4da4d32edb75ecec1bd8b5408381");
+    TWISTED("https://textures.minecraft.net/texture/24aafc451aa2cc34ddc7265211678585c0ef4da4d32edb75ecec1bd8b5408381"),
+    SNOW_GOLEM("https://textures.minecraft.net/texture/8ceca07cadf7ab8ece2cb9506f440ea3c69c28f6e0aec1c01b7c0e995ab40295"),
+    POUNCE("https://textures.minecraft.net/texture/68132f1cd400305b4f8e96657cafb8b3449aefd22cb543061a9854c80a9b51e0"),
+    WINTER_WINGS("https://textures.minecraft.net/texture/1c4803aeca9de2a7a493a400313d084db932e2a5f512461cbc2e5586850b55a0"),
+    COLD_SHOULDER("https://textures.minecraft.net/texture/55032453be4d78f15d16b12c39147fbf904a25c026e977173eb16d095d81eb9b");
 
     private final String capeURL;
-    private final boolean requiresClient;
+    private final boolean restricted;
 
     Cape(String capeURL) {
         this(capeURL, false);
     }
 
-    Cape(String capeURL, boolean requiresClient) {
+    Cape(String capeURL, boolean restricted) {
         this.capeURL = capeURL;
-        this.requiresClient = requiresClient;
+        this.restricted = restricted;
     }
 
     public String getCapeURL() {
         return capeURL;
     }
 
-    public boolean requiresClient() {
-        return requiresClient;
+    public boolean isRestricted() {
+        return restricted;
     }
 }

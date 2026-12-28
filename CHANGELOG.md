@@ -1,5 +1,7 @@
-- Update to Minecraft 26.3.
-- Added support for the following capes:
-  - `aurora`
-  - `hero`
-  - `twisted`
+- Update to Minecraft 26.4 (@Sheltor8).
+- Add support for the following capes:
+  - `snow_golem`
+  - `pounce`
+  - `winter_wings`
+  - `cold_shoulder`
+- Fixed compatibility with Geyser.

@@ -7,34 +7,19 @@ import com.mojang.authlib.GameProfile;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.UUID;
-import net.minecraft.server.level.ServerPlayer;
-import org.geysermc.api.Geyser;
 
 public class CapeConfig {
     private static final Path CONFIG_FILE = Path.of("playercapes.json");
 
     private final Map<UUID, Cape> playerCapes = new HashMap<>();
-    private final List<GameProfile> capeCommandPlayers = new ArrayList<>();
     private final Path configFile;
-    private final boolean geyserAvailable;
 
     private CapeConfig(Path configFile) {
-        boolean geyserAvailable;
-        try {
-            Class.forName("org.geysermc.api.Geyser");
-            geyserAvailable = true;
-            CapeCommand.LOGGER.info("Geyser compatibility enabled!");
-        } catch (NoClassDefFoundError | ClassNotFoundException error) {
-            geyserAvailable = false;
-        }
         this.configFile = configFile;
-        this.geyserAvailable = geyserAvailable;
     }
 
     public Cape getPlayerCape(GameProfile profile) {
@@ -49,22 +34,6 @@ public class CapeConfig {
     public void resetPlayerCape(GameProfile profile) {
         playerCapes.remove(profile.id());
         writeToConfig();
-    }
-
-    public void registerCapeCommandPlayer(GameProfile profile) {
-        capeCommandPlayers.add(profile);
-    }
-
-    public boolean hasCapeCommand(ServerPlayer player) {
-        return capeCommandPlayers.contains(player.getGameProfile()) || (geyserAvailable && Geyser.api().isBedrockPlayer(player.getUUID()));
-    }
-
-    public void unregisterCapeCommandPlayer(GameProfile profile) {
-        capeCommandPlayers.remove(profile);
-    }
-
-    public boolean isGeyserAvailable() {
-        return geyserAvailable;
     }
 
     private void writeToConfig() {

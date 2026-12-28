@@ -10,7 +10,8 @@
     "MinecraftServicesDiscoveryServiceMixin",
     "ServerCommonPacketListenerImplMixin",
     "ServerConfigurationPacketListenerImplAccessor",
-    "ServerPlayerAccessor"
+    "ServerPlayerAccessor",
+    "compat.TextureUrlCheckerMixin"
   ],
   "client": [
     "PlayerInfoMixin"
