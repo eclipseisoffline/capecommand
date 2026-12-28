@@ -2,11 +2,12 @@ package xyz.eclipseisoffline.capecommand;
 
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
@@ -47,11 +48,10 @@ public abstract class CapeCommand {
         LOGGER.info("Registering cape command");
         registerCommands(dispatcher -> dispatcher.register(
                 Commands.literal("cape")
-                        .requires(CommandSourceStack::isPlayer)
-                        .then(Commands.argument("name", StringArgumentType.word())
-                                .suggests(new CapeCommandSuggestionProvider())
+                        .then(Commands.argument("name", StringArgument.word())
+                                .suggests(SuggestionProviders.serverOnly(new CapeCommandSuggestionProvider()))
                                 .executes(context -> {
-                                    String capeString = StringArgumentType.getString(context, "name");
+                                    String capeString = StringArgument.getString(context, "name");
                                     Cape cape;
                                     try {
                                         cape = Cape.valueOf(capeString.toUpperCase());
