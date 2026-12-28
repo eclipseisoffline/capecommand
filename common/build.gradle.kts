@@ -4,6 +4,7 @@ plugins {
 
 dependencies {
     compileOnly(libs.geyser.base.api)
+    compileOnly(libs.geyser.core)
 }
 
 multimod.common {
