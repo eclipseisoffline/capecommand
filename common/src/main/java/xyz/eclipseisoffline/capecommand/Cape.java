@@ -69,22 +69,22 @@ public enum Cape {
     COLD_SHOULDER("https://textures.minecraft.net/texture/55032453be4d78f15d16b12c39147fbf904a25c026e977173eb16d095d81eb9b");
 
     private final String capeURL;
-    private final boolean requiresClient;
+    private final boolean restricted;
 
     Cape(String capeURL) {
         this(capeURL, false);
     }
 
-    Cape(String capeURL, boolean requiresClient) {
+    Cape(String capeURL, boolean restricted) {
         this.capeURL = capeURL;
-        this.requiresClient = requiresClient;
+        this.restricted = restricted;
     }
 
     public String getCapeURL() {
         return capeURL;
     }
 
-    public boolean requiresClient() {
-        return requiresClient;
+    public boolean isRestricted() {
+        return restricted;
     }
 }

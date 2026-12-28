@@ -18,12 +18,12 @@ public class CapeCommandSuggestionProvider implements ServerOnlyCustomSuggestion
     @Override
     public CompletableFuture<Suggestions> generate(MinecraftServer server,
                                                    CommandContext<? extends SuggestionContext> context,
-                                                   SuggestionsBuilder builder) throws CommandSyntaxException {
+                                                   SuggestionsBuilder builder) {
         Entity entity = context.getSource().entity();
         if (entity instanceof ServerPlayer player) {
-            boolean hasClient = CapeCommand.getConfig().hasCapeCommand(player);
+            boolean supportsRestricted = CapeCommand.getInstance().canSendRestrictedCapes(player);
             return SuggestionContext.suggest(Arrays.stream(Cape.values())
-                    .filter(cape -> !cape.requiresClient() || hasClient)
+                    .filter(cape -> !cape.isRestricted() || supportsRestricted)
                     .map(cape -> cape.toString().toLowerCase()), builder);
         }
         return Suggestions.empty();
