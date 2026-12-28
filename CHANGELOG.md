@@ -1,1 +1,7 @@
-- Update to Minecraft 26.4.
+- Update to Minecraft 26.4 (@Sheltor8).
+- Add support for the following capes:
+  - `snow_golem`
+  - `pounce`
+  - `winter_wings`
+  - `cold_shoulder`
+- Fixed compatibility with Geyser.
