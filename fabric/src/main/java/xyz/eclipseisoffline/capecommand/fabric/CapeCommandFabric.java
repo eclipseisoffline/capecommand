@@ -23,7 +23,7 @@ public class CapeCommandFabric extends CapeCommand implements ModInitializer {
         initialize();
 
         ModMetadata mod = FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow().getMetadata();
-        ModProtocolRegistry.register(PROTOCOL, mod.getName(), mod.getVersion().getFriendlyString(), "*");
+        ModProtocolRegistry.register(PROTOCOL, mod.getName(), mod.getVersion().getFriendlyString(), "");
     }
 
     @Override
